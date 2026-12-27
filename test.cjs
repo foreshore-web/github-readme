@@ -29,4 +29,20 @@ assert.ok(!toc.includes('[no]') && !toc.includes('[Contents]'));
 assert.match(md({ type: 'alert', kind: 'TIP', text: 'a\n\nb' }), /^> \[!TIP\]\n> a\n> \n> b\n$/);
 assert.equal(M.youtubeId('https://youtu.be/dQw4w9WgXcQ?t=3'), 'dQw4w9WgXcQ');
 assert.equal(M.repoPath('https://github.com/vercel/next.js/issues'), 'vercel/next.js');
+assert.equal(M.repoPath('git@github.com:a/b.git'), 'a/b');
+
+// Import: facts only, right package manager, odd input survives.
+const { draft } = require('./import.js');
+const repo = { name: 'app', full_name: 'me/app', clone_url: 'https://github.com/me/app.git', description: 'Does <things>', homepage: 'javascript:alert(1)', topics: ['cli'], license: { spdx_id: 'MIT' } };
+const file = (name) => ({ name, type: 'file', download_url: `https://raw.example/${name}` });
+const full = draft({ repo, languages: { TypeScript: 990, Shell: 10 }, files: ['package.json', 'pnpm-lock.yaml', 'LICENSE.md', 'Dockerfile'].map(file),
+  texts: { 'package.json': JSON.stringify({ scripts: { dev: 'a | b', predev: 'x', release: 'y' }, dependencies: { react: '1', constructor: '1' }, devDependencies: { express: '1', vite: '1' } }) } });
+const got = Object.fromEntries(full);
+assert.ok(!got.links, 'unsafe homepage is dropped');
+assert.deepEqual(got.icons.icons, ['ts', 'react', 'vite', 'docker']);
+assert.match(got.code.code, /cd app\npnpm install\npnpm run dev$/);
+assert.deepEqual(got.table.rows.slice(1), [['`pnpm run dev`', '`a | b`']]);
+assert.match(got.text.text, /MIT license\. See \[LICENSE\.md\]\(LICENSE\.md\)/);
+const bare = Object.fromEntries(draft({ repo: { ...repo, description: null, homepage: null, topics: [], license: null }, texts: { 'package.json': '{broken' } }));
+assert.deepEqual(Object.keys(bare), ['header', 'stats', 'toc', 'features', 'code']);
 console.log('ok');

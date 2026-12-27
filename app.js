@@ -1,4 +1,4 @@
-/* global ICONS, Markdown, marked, DOMPurify */
+/* global ICONS, Markdown, RepoImport, marked, DOMPurify */
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 
@@ -392,7 +392,7 @@ function toast(text, action) {
 }
 function undoable(text) {
   const before = JSON.stringify(blocks), at = blocks.findIndex((b) => b.id === openId);
-  toast(text, () => { blocks = parse(before); openId = blocks[at]?.id ?? null; drawEditor(); changed(true); $('#editor').focus(); });
+  toast(text, () => { $('#import-done').textContent = ''; blocks = parse(before); openId = blocks[at]?.id ?? null; drawEditor(); changed(true); $('#editor').focus(); });
 }
 
 /* ---------- Page controls ---------- */
@@ -417,7 +417,7 @@ for (const btn of $$('[data-copy]')) btn.addEventListener('click', async () => {
   btn.classList.add('done');
   label.textContent = 'Copied';
   $('svg', btn).replaceWith(icon('check'));
-  toast('Copied. Paste it into README.md on GitHub.');
+  toast('Copied. Double-check it, then paste it into README.md.');
   clearTimeout(btn.timer);
   btn.timer = setTimeout(() => { btn.classList.remove('done'); label.textContent = 'Copy README'; $('svg', btn).replaceWith(icon('copy')); }, 2000);
 });
@@ -428,6 +428,38 @@ for (const btn of $$('[data-download]')) btn.addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 });
 $('#clear').addEventListener('click', () => { if (!blocks.length) return; flush(); undoable('Cleared everything'); blocks = []; openId = null; drawEditor(); changed(true); });
+
+$('#import').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const input = $('#repo'), btn = $('#build');
+  const fail = (text) => { $('#import-error').textContent = text; input.setAttribute('aria-invalid', String(!!text)); if (text) input.focus(); };
+  if (btn.getAttribute('aria-disabled') === 'true') return;
+  fail('');
+  $('#import-done').textContent = '';
+  const path = Markdown.repoPath(input.value);
+  if (!/^[\w-]+\//.test(path)) return fail('Paste a GitHub repository link, like https://github.com/owner/name. Links to live sites do not work here.');
+  btn.setAttribute('aria-disabled', 'true');
+  btn.textContent = 'Reading GitHub…';
+  try {
+    const data = await RepoImport.load(path);
+    const next = RepoImport.draft(data).map(([type, d]) => make(type, d));
+    flush();
+    undoable('Replaced your sections');
+    blocks = next;
+    openId = null;
+    drawEditor();
+    changed(true);
+    $('#paper').scrollTo(0, 0);
+    const old = data.files.some((f) => /^readme(\.\w+)?$/i.test(f.name));
+    $('#import-done').textContent = `Draft ready for ${data.repo.full_name}. Features is empty, because only you can describe those.${old ? ' This repository already has a README, so keep anything you need from it before you replace it.' : ''}`;
+  } catch (err) {
+    if (!(err instanceof RepoImport.ImportError)) console.error(err);
+    fail(err instanceof RepoImport.ImportError ? err.message : 'Something in that repository could not be read. Your sections are unchanged.');
+  } finally {
+    btn.removeAttribute('aria-disabled');
+    btn.textContent = 'Build my README';
+  }
+});
 
 function setView(v) {
   document.body.dataset.view = v;

@@ -32,6 +32,17 @@
   </div>
 </header>
 
+<form class="import" id="import" novalidate>
+  <label for="repo">Start from a GitHub repository</label>
+  <div class="import-row">
+    <input id="repo" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://github.com/owner/name" aria-describedby="import-note import-error">
+    <button type="submit" id="build">Build my README</button>
+  </div>
+  <p class="error" id="import-error" role="alert"></p>
+  <p id="import-done" role="status"></p>
+  <p class="hint" id="import-note"><b>Double-check everything before you publish.</b> The draft is made automatically, so names, commands and links can be wrong or missing. It works with public repositories and replaces the sections below.</p>
+</form>
+
 <main>
   <section class="rail" aria-labelledby="rail-title">
     <h2 id="rail-title">Add a section</h2>
@@ -48,6 +59,7 @@
   <div>
     <h2>Put it on GitHub</h2>
     <p>Copy your README, open your repository and choose <b>Add file</b>, then <b>Create new file</b>. Name it <code>README.md</code>, paste, and commit.</p>
+    <p class="check-first"><i data-icon="info"></i><span><b>Double-check everything first.</b> Read it through, open every link, and try each command.</span></p>
   </div>
   <div class="actions">
     <button type="button" class="quiet" data-download><i data-icon="download"></i><span>Download</span></button>
@@ -64,6 +76,7 @@
 <script src="vendor/marked.umd.js"></script>
 <script src="vendor/purify.min.js"></script>
 <script src="markdown.js"></script>
+<script src="import.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

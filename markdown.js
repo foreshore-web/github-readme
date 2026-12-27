@@ -50,7 +50,7 @@ const Markdown = (() => {
   };
 
   const repoPath = (v) => {
-    const m = t(v).replace(/^(https?:\/\/)?(www\.)?github\.com\//i, '').replace(/\.git$/, '').match(/^([\w.-]+)\/([\w.-]+)/);
+    const m = t(v).replace(/^((https?:\/\/)?(www\.)?github\.com\/|git@github\.com:)/i, '').replace(/\.git$/, '').match(/^([\w.-]+)\/([\w.-]+)/);
     return m ? `${m[1]}/${m[2]}` : '';
   };
   const youtubeId = (v) => (t(v).match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/) || [])[1] || '';

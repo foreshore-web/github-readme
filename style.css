@@ -60,6 +60,23 @@ svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; s
 .bottom b { color: var(--on-pine); font-weight: 600; }
 .bottom code { font: .9em var(--mono); color: var(--on-pine); }
 
+/* Import */
+.import { display: grid; gap: 8px; margin: 24px 24px 0; padding: 20px 24px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
+.import label { font-size: 20px; font-weight: 700; line-height: 1.25; }
+.import-row { display: flex; gap: 8px; max-width: 760px; }
+.import-row input { flex: 1; }
+#build { flex: none; min-width: 168px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 6px; background: var(--accent); color: var(--card); font-weight: 700; transition: background-color .15s; }
+#build:hover { background: color-mix(in srgb, var(--accent) 86%, var(--ink)); }
+#build[aria-disabled="true"] { opacity: .65; cursor: progress; }
+.import p { max-width: 90ch; }
+.import p:empty { display: none; }
+.import .hint b { color: var(--ink); }
+.import [aria-invalid="true"] { border-color: var(--danger); }
+.error { color: var(--danger); font-weight: 600; }
+#import-done { font-weight: 600; }
+.bottom .check-first { display: flex; gap: 10px; margin-top: 16px; }
+.check-first svg { margin-top: 3px; color: var(--sun); }
+
 /* Layout */
 main { display: grid; grid-template-columns: 196px minmax(340px, 5fr) minmax(0, 7fr); gap: 24px; align-items: start; padding: 24px; min-height: calc(100dvh - var(--top)); }
 .rail { position: sticky; top: calc(var(--top) + 24px); max-height: calc(100dvh - var(--top) - 48px); overflow-y: auto; }
@@ -168,7 +185,8 @@ legend { float: left; grid-column: 1 / -1; padding: 0; font-weight: 700; line-he
   main { grid-template-columns: minmax(0, 1fr); padding: 16px; }
   #palette { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 4px 16px 8px; }
   #palette button { flex: none; min-height: 44px; }
-  [data-view="edit"] .paper, body:not([data-view="edit"]) :is(.rail, #editor) { display: none; }
+  [data-view="edit"] .paper, body:not([data-view="edit"]) :is(.rail, #editor, .import) { display: none; }
+  .import { margin: 16px 16px 0; padding: 16px; }
   .paper { position: static; height: auto; overflow: visible; }
   #preview, #source { padding: 20px 16px; }
   .bar > button { width: 40px; height: 44px; }
@@ -178,6 +196,8 @@ legend { float: left; grid-column: 1 / -1; padding: 0; font-weight: 700; line-he
   .bottom .copy { flex: 1; }
 }
 @media (max-width: 460px) {
+  .import-row { flex-direction: column; }
+  .import-row input { flex: none; }
   .top { gap: 8px; }
   .top h1 { flex: 1 1 0; font-size: 16px; white-space: normal; line-height: 1.15; }
   .top .copy svg { display: none; }
