@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>README Builder</title>
+<meta name="description" content="Fill in the boxes, copy the result, paste it into README.md on GitHub.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f4a3f'/%3E%3Cpath d='M9 9h14M9 16h14M9 23h8' stroke='%23ffc83d' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+  try { document.documentElement.dataset.theme = localStorage.getItem('readme-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  catch { document.documentElement.dataset.theme = 'light'; }
+</script>
+<link rel="stylesheet" href="vendor/github-markdown-light.css" id="md-light">
+<link rel="stylesheet" href="vendor/github-markdown-dark.css" id="md-dark">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="edit">
+<a class="skip" href="#editor">Skip to the editor</a>
+
+<header class="top">
+  <h1>README Builder</h1>
+  <div class="views" role="group" aria-label="View">
+    <button type="button" data-set-view="edit" class="only-narrow">Edit</button>
+    <button type="button" data-set-view="preview">Preview</button>
+    <button type="button" data-set-view="markdown">Markdown</button>
+  </div>
+  <div class="actions">
+    <button type="button" class="quiet" id="theme"></button>
+    <button type="button" class="quiet" id="clear" aria-label="Clear all"><i data-icon="trash-2"></i><span>Clear all</span></button>
+    <button type="button" class="quiet" data-download aria-label="Download README.md"><i data-icon="download"></i><span>Download</span></button>
+    <button type="button" class="copy" data-copy><i data-icon="copy"></i><span>Copy README</span></button>
+  </div>
+</header>
+
+<main>
+  <section class="rail" aria-labelledby="rail-title">
+    <h2 id="rail-title">Add a section</h2>
+    <div id="palette"></div>
+  </section>
+  <section id="editor" aria-label="Your sections" tabindex="-1"></section>
+  <section class="paper" id="paper" aria-label="Result" tabindex="0">
+    <div id="preview" class="markdown-body"></div>
+    <pre id="source" tabindex="0" aria-label="Markdown source"></pre>
+  </section>
+</main>
+
+<footer class="bottom">
+  <div>
+    <h2>Put it on GitHub</h2>
+    <p>Copy your README, open your repository and choose <b>Add file</b>, then <b>Create new file</b>. Name it <code>README.md</code>, paste, and commit.</p>
+  </div>
+  <div class="actions">
+    <button type="button" class="quiet" data-download><i data-icon="download"></i><span>Download</span></button>
+    <button type="button" class="copy" data-copy><i data-icon="copy"></i><span>Copy README</span></button>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<datalist id="logos"></datalist>
+<datalist id="langs"></datalist>
+<noscript>README Builder needs JavaScript to run.</noscript>
+<script src="vendor/icons.js"></script>
+<script src="vendor/marked.umd.js"></script>
+<script src="vendor/purify.min.js"></script>
+<script src="markdown.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
